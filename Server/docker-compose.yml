@@ -1,0 +1,14 @@
+services:
+  veloduel-matchmaker:
+    image: python:3.12-slim
+    container_name: veloduel-matchmaker
+    working_dir: /app
+    command: python3 -u /app/matchmaker_server.py --host 0.0.0.0 --port 7778
+    volumes:
+      - .:/app
+    environment:
+      - VELODUEL_ADMIN_UUIDS=${VELODUEL_ADMIN_UUIDS:-}
+      - VELODUEL_ADMIN_SECRET=${VELODUEL_ADMIN_SECRET:-}
+    ports:
+      - "7778:7778/udp"
+    restart: unless-stopped
