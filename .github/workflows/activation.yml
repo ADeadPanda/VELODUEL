@@ -1,0 +1,25 @@
+name: Acquire Unity Activation File
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  activation:
+    name: Request Manual Unity Activation File
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Request manual activation file
+        id: getManualLicenseFile
+        uses: game-ci/unity-request-activation-file@v2
+        with:
+          unityVersion: 2022.3.40f1
+
+      - name: Upload .alf activation file
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-activation-file
+          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
+          if-no-files-found: error
